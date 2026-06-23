@@ -1,0 +1,47 @@
+{
+  "game_id": "high_volatility",
+  "name": "High Volatility Example",
+  "version": "0.1.0",
+  "rows": 3,
+  "reels": 5,
+  "symbols": [
+    {"id": "A", "name": "Ace", "display": "A", "category": "premium", "is_wild": false, "is_scatter": false},
+    {"id": "K", "name": "King", "display": "K", "category": "premium", "is_wild": false, "is_scatter": false},
+    {"id": "Q", "name": "Queen", "display": "Q", "category": "regular", "is_wild": false, "is_scatter": false},
+    {"id": "J", "name": "Jack", "display": "J", "category": "low", "is_wild": false, "is_scatter": false},
+    {"id": "T", "name": "Ten", "display": "T", "category": "low", "is_wild": false, "is_scatter": false},
+    {"id": "WILD", "name": "Wild", "display": "W", "category": "wild", "is_wild": true, "is_scatter": false},
+    {"id": "SCATTER", "name": "Scatter", "display": "S", "category": "scatter", "is_wild": false, "is_scatter": true}
+  ],
+  "reel_strips": [
+    ["J", "T", "Q", "J", "K", "T", "A", "J", "SCATTER", "Q", "T", "WILD"],
+    ["T", "J", "Q", "T", "K", "J", "A", "T", "Q", "SCATTER", "J", "WILD"],
+    ["J", "Q", "T", "J", "K", "T", "Q", "A", "J", "SCATTER", "T", "WILD"],
+    ["T", "J", "Q", "K", "T", "J", "A", "Q", "T", "SCATTER", "J", "WILD"],
+    ["J", "T", "Q", "J", "K", "T", "A", "J", "Q", "SCATTER", "T", "WILD"]
+  ],
+  "paylines": [
+    {"id": "top", "name": "Top", "rows": [0, 0, 0, 0, 0]},
+    {"id": "middle", "name": "Middle", "rows": [1, 1, 1, 1, 1]},
+    {"id": "bottom", "name": "Bottom", "rows": [2, 2, 2, 2, 2]},
+    {"id": "v", "name": "V", "rows": [0, 1, 2, 1, 0]},
+    {"id": "inverted_v", "name": "Inverted V", "rows": [2, 1, 0, 1, 2]}
+  ],
+  "line_paytable": {
+    "A": {"3": 2, "4": 20, "5": 120},
+    "K": {"3": 2, "4": 14, "5": 80},
+    "Q": {"3": 1, "4": 7, "5": 35},
+    "J": {"3": 1, "4": 4, "5": 18},
+    "T": {"3": 1, "4": 4, "5": 16},
+    "WILD": {"3": 3, "4": 35, "5": 250}
+  },
+  "scatter_paytable": {"3": 1, "4": 10, "5": 354},
+  "wild": {"enabled": true, "symbol_id": "WILD", "substitutes_for": ["A", "K", "Q", "J", "T"]},
+  "scatter": {"enabled": true, "symbol_id": "SCATTER", "payout_basis": "total_bet", "pays_anywhere": true},
+  "minimum_line_match": 3,
+  "default_total_bet": 5.0,
+  "target_rtp": 0.96,
+  "metadata": {
+    "purpose": "Example high-variance educational configuration. RTP is calculated, not forced."
+  }
+}

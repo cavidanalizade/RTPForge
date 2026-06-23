@@ -1,0 +1,73 @@
+{
+  "game_id": "test_micro_slot",
+  "name": "RTPForge Micro Test Slot",
+  "version": "0.1.0",
+  "rows": 3,
+  "reels": 5,
+  "symbols": [
+    {
+      "id": "A",
+      "name": "Ace",
+      "display": "A",
+      "category": "premium",
+      "is_wild": false,
+      "is_scatter": false
+    },
+    {
+      "id": "K",
+      "name": "King",
+      "display": "K",
+      "category": "regular",
+      "is_wild": false,
+      "is_scatter": false
+    },
+    {
+      "id": "WILD",
+      "name": "Wild",
+      "display": "W",
+      "category": "wild",
+      "is_wild": true,
+      "is_scatter": false
+    },
+    {
+      "id": "SCATTER",
+      "name": "Scatter",
+      "display": "S",
+      "category": "scatter",
+      "is_wild": false,
+      "is_scatter": true
+    }
+  ],
+  "reel_strips": [
+    ["A", "K", "WILD", "SCATTER"],
+    ["A", "A", "K", "SCATTER"],
+    ["A", "K", "WILD", "SCATTER"],
+    ["A", "K", "K", "SCATTER"],
+    ["A", "WILD", "K", "SCATTER"]
+  ],
+  "paylines": [
+    {"id": "top", "name": "Top", "rows": [0, 0, 0, 0, 0]},
+    {"id": "middle", "name": "Middle", "rows": [1, 1, 1, 1, 1]},
+    {"id": "bottom", "name": "Bottom", "rows": [2, 2, 2, 2, 2]}
+  ],
+  "line_paytable": {
+    "A": {"3": 2, "4": 5, "5": 10},
+    "K": {"3": 1, "4": 3, "5": 6},
+    "WILD": {"3": 5, "4": 10, "5": 20}
+  },
+  "scatter_paytable": {"3": 2, "4": 5, "5": 20},
+  "wild": {"enabled": true, "symbol_id": "WILD", "substitutes_for": ["A", "K"]},
+  "scatter": {
+    "enabled": true,
+    "symbol_id": "SCATTER",
+    "payout_basis": "total_bet",
+    "pays_anywhere": true
+  },
+  "minimum_line_match": 3,
+  "default_total_bet": 3.0,
+  "target_rtp": 0.95,
+  "metadata": {
+    "purpose": "Small deterministic configuration for reel, payline, payout, and later exhaustive tests.",
+    "manual_check": "Three active paylines with default total bet 3.0 imply bet_per_line 1.0. Line multipliers pay against bet_per_line. Scatter multipliers pay against total bet. Scatter counts above the largest configured key use the largest eligible configured award."
+  }
+}
